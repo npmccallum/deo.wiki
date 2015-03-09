@@ -10,11 +10,11 @@ This page describes encrypting a disk with LUKS and performing automated unlocki
 
 2. Encrypt the disk:
 
-        petera anchor.pem decrypt petera.me.com < unlock.key | cryptsetup luksFormat /dev/sda1
+        petera anchor.pem decrypt petera.me.com < unlock.key | cryptsetup -d - luksFormat /dev/sda1
 
 3. Unlock the disk:
 
-        petera anchor.pem decrypt petera.me.com < unlock.key | cryptsetup open /dev/sda1 foo
+        petera anchor.pem decrypt petera.me.com < unlock.key | cryptsetup -d - open /dev/sda1 foo
 
 4. Create a filesystem:
 
@@ -28,7 +28,7 @@ This page describes encrypting a disk with LUKS and performing automated unlocki
 
 1. Unlock the disk:
 
-        petera anchor.pem decrypt petera.me.com < unlock.key | cryptsetup open /dev/sda1 foo
+        petera anchor.pem decrypt petera.me.com < unlock.key | cryptsetup -d - open /dev/sda1 foo
 
 2. Mount the filesystem:
 
