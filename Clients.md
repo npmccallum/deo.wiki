@@ -25,7 +25,7 @@ The [use cases](https://github.com/npmccallum/deo/wiki/New-Deo-Design) already d
 
 [[images/sss.png]]
 
-The only difference in the above diagram from LUKS is that the simply copying of the encryption key has been replace with SSS key sharing. This means that `n` is now variable. It can be as small as 1 (in which case it functions exactly the same as the LUKS, with some minor overhead. It can be as large as the number of slots (in this case: 4), requiring every slot to be unlocked before the encryption key can be calculated. It can also be any number in between. For instance, if `n = 2`, then, once the second slot was unlocked, decryption could succeed.
+The only difference in the above diagram from LUKS is that the simply copying of the encryption key has been replace with SSS key sharing. This means that `n` is now variable. It can be as small as 1 (in which case it functions exactly the same as the LUKS, with some minor overhead). It can be as large as the number of slots (in this case: 4), requiring every slot to be unlocked before the encryption key can be calculated. It can also be any number in between. For instance, if `n = 2`, then, once the second slot was unlocked, decryption could succeed.
 
 ## Plugins
 
