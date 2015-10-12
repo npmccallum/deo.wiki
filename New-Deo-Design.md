@@ -2,7 +2,7 @@
 
 This page describes the new Deo design. Our first attempt worked, but several use cases emerged that were not part of our original design. Further, we came up with a better algorithmic design.
 
-# Use Cases
+## Use Cases
 
 1. **Automated Unlocking**: Sam has 10,000 servers. In the event of a power outage, he can't go around and type passwords for all of them to unlock the disk. He needs an automated way to unlock the disks when systems boot on his network but which does not allow decryption outside of his network. He also need a manual recovery key stored in some escrow in case the automatic system fails for some reason. Thus, he needs two keys with a logical OR such that either can be used to unlock the disk.
 
@@ -16,7 +16,7 @@ This page describes the new Deo design. Our first attempt worked, but several us
 
 6. **Application Persistence**: Sarah is a Postgres DBA. She wants to ensure that the database is encrypted on disk and that only the Postgres user (or process) has access to decrypt it. In particular, she does not want this system decrypted at boot for all users. She can do this today with ext4 encryption; but this is a manual process. She wants to automate this.
 
-# Splitting up Deo
+## Splitting up Deo
 
 Since the client needs to support multiple unlocking relationships, including escrow, this project should be split into two components: server, which implements only the following server algorithm, and the client which supports multiple types of servers.
 
