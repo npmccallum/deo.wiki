@@ -120,3 +120,15 @@ The server supports two commands as specified in the above ASN.1 section:
 
 2. **Advertise**: This command allows the server to advertise its keys to the client. The client sends the type of signature requested along with either a requested key or the client's supported groups. The server returns all of its keys signed by either the requested key or by a key from one of the specified groups. In the latter case, the selected key is provided in the response. This workflow permits a Trust On First Use mode as well as secure rotation once a trusted key exists.
 
+### Additional Considerations
+#### Authentication
+The server never sees any identifying information except for the IP address (which may possibly be spoofed). A simple authentication mode is possible where [SPAKE][1] is layered over top of the a and y values. In this case, clients which do not possess the password would be unable to calculate the key.
+
+#### Push Vs. Pull
+Two modes of operation will exist for the server side:
+
+1. *Pull*: In this mode the server will run as a daemon listening on UDP port 5700. All requests would be client initiated.
+
+2. *Push*: In this mode the server will not actively run as a daemon. Rather, a single command would connect to a client listening on TCP 5700. Once connected to the client, the client speaks first and executes the same protocol as the pull model.
+
+[1]: http://www.di.ens.fr/~mabdalla/papers/AbPo05a-letter.pdf
