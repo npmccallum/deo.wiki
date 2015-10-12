@@ -1,5 +1,4 @@
 # Disk Encryption
-## Current State
 Two main methods of disk encryption exist today:
 
 1. **Block Layer**: The main benefit of this mode of encryption is simplicity of implementation. On Linux, this is LUKS and is managed by cryptsetup. It works by generating a random key used for all encryption/decryption operations and then encrypting that key by 1-8 additional keys (usually passwords run through PBKDF2) and storing the encrypted value in slots. Slots are not variable in size or number. All slots function as logical ORs: decrypting the key in any of the slots will permit access to the system.
