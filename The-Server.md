@@ -100,13 +100,13 @@ The server supports two commands as specified in the above ASN.1 section:
 
 ### Additional Considerations
 #### Authentication
-The server never sees any identifying information except for the IP address (which may possibly be spoofed). A simple authentication mode is possible where [SPAKE][1] is layered over top of the a and y values. In this case, clients which do not possess the password would be unable to calculate the key.
+The server never sees any identifying information except for the IP address (which may possibly be spoofed). A simple authentication mode is possible where [SPAKE][1] is layered over top of the `x` (or `a`) and `y` values. In this case, clients which do not possess the password would be unable to calculate the key.
 
 #### Push Vs. Pull
 Two modes of operation will exist for the server side:
 
-1. *Pull*: In this mode the server will run as a daemon listening on UDP port 5700. All requests would be client initiated.
+1. **Pull**: In this mode the server will run as a daemon listening on UDP port 5700. All requests would be client initiated.
 
-2. *Push*: In this mode the server will not actively run as a daemon. Rather, a single command would connect to a client listening on TCP 5700. Once connected to the client, the client speaks first and executes the same protocol as the pull model.
+2. **Push**: In this mode the server will not actively run as a daemon. Rather, a single command would connect to a client listening on TCP 5700. Once connected to the client, the client speaks first and executes the same protocol as the pull model.
 
 [1]: http://www.di.ens.fr/~mabdalla/papers/AbPo05a-letter.pdf
