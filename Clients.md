@@ -38,3 +38,8 @@ Notice that each slot contains a SSS share XOR'd by a plugin-provided key.
 Let's look at a complex example policy. This is a corporate laptop in a high security environment. We want a killswitch. Inside the corporate network, we want a majority of Deo servers. Outside the corporate network, we want the user to type a password. We also want a manual recovery key stored in FreeIPA Vault. This setup could look like the following:
 
 [[images/example-policy.png]]
+
+Notice the distinct policy requirements of each layer:
+* First layer: all slots required
+* Second layer: any slot required
+* Third layer: at least two slots required
