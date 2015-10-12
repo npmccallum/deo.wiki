@@ -21,4 +21,4 @@ This page describes the new Deo design. Our first attempt worked, but several us
 Since the client needs to support multiple unlocking relationships, including escrow, this project should be split into two components:
 
 * [The Server](https://github.com/npmccallum/deo/wiki/The-Server)
-* [The Client](https://github.com/npmccallum/deo/wiki/The-Client)
+* [Clients](https://github.com/npmccallum/deo/wiki/The-Client)
