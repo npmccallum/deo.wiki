@@ -53,3 +53,11 @@ Notice the distinct policy requirements of each layer:
 * First layer: all slots required
 * Second layer: any slot required
 * Third layer: at least two slots required
+
+## Proposal
+
+Key policy, as described above, will be written to disk using a new on-disk format. The clients will operate in two modes: block-mode and filesystem-mode.
+
+In block mode, the on-disk policy format will be double-written: once at the beginning and once at the end of the disk. A user-space utility will read this on-disk format and setup dm-crypt.
+
+In filesystem mode, the same exact on-disk policy will be saved once per encrypted directory as an xattr. On the root directory, a second xattr will be written which contains the set of directories to unlock at filesystem mount time. Directories in this set will be decrypted for all users. Directories not in this set will need to be unlocked by a directory administrator in the appropriate user context. For example: as the database user just before starting the database.
