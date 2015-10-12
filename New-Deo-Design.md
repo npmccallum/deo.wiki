@@ -8,7 +8,7 @@ This page describes the new Deo design. Our first attempt worked, but several us
 
 2. **Kill Switch**: Sheila manages encryption on company laptops. She needs a kill-switch mechanism so that she can disable devices remotely. She would also like the users to type a password when not on the secure company network. This requires three keys in a complex relationship: kill-switch AND (password OR network).
 
-3. **Consensus Unlocking**: Karen works in a high-security facility. She would like to do something similar to Sam (above). However, she is worried that compromise of a single system could weaken security. Because of this, she would like to require m servers of a total set of n servers to be available for locking to occur. This still allows for some downtime of some servers. But so long as some number of them (m) are a available, decryption can occur.
+3. **Threshold Unlocking**: Karen works in a high-security facility. She would like to do something similar to Sam (above). However, she is worried that compromise of a single system could weaken security. Because of this, she would like to require m servers of a total set of n servers to be available for locking to occur. This still allows for some downtime of some servers. But so long as some number of them (m) are a available, decryption can occur.
 
 4. **Bluetooth Proximity**: Nathaniel would like his security related phone application to only work when in proximity to a Bluetooth beacon. This requires a minimal implementation on the part of the server such that it can fit on an embedded device. Additionally, requiring a consensus based model (like Karen above) can give a strong security picture.
 
