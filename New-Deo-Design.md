@@ -108,7 +108,7 @@ DeoKey ::= SEQUENCE {
 
 DeoUse ::= ENUMERATED {
   signature (1),
-  decrypt   (2),
+  exchange  (2),
   ...
 }
 ```
