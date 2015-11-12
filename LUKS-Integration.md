@@ -17,9 +17,9 @@ Unfortunately, the UUID also has the significant drawback that it is not actuall
 
 There is an alignment gap in the current LUKS header after the slot space. The size of this space is dependent on the size of the slot space; which is, in turn, dependent on the size of the keys used for encryption. For example:
 
-    128bit key - last used sector 1032, alignment to 2048 sector =>  508k free space
-    256bit key - last used sector 2056, alignment to 4096 sector => 1020k free space
-    512bit key - last used sector 4040, alignment to 4096 sector =>   28k free space
+    128bit key =>  508k free space
+    256bit key => 1020k free space
+    512bit key =>   28k free space
 
 It appears that after LUKS provisioning, this space is not touched by any tools. However, it is theoretically possible that some tool writes to this space.
 
