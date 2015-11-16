@@ -235,19 +235,16 @@ We will define this as a two-stage process:
 
 ## Provisioning
 
-Provisioning simply takes method-specific configuration and the needed key
-size as input and provides a key and method-specific metadata as output:
+Provisioning simply takes method-specific configuration and the key as input and provides method-specific metadata as output:
 
-    (metadata, key) = provision(config, key_size)
+    metadata = provision(config, key)
 
-The key is then used to encrypt the volume key. Finally, the encrypted volume
-key and the metadata are stored in the header.
+The metadata is stored in the header.
 
 ## Acquisition
 
 Acquisition is simply the definition used at the beginning of this document:
-it takes metadata (including the encrypted volume key) as input and produces
-a key as output. Hence:
+it takes metadata as input and produces a key as output. Hence:
 
     key = acquire(metadata)
 
